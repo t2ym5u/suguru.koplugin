@@ -273,6 +273,13 @@ function SuguruScreen:getDiffButtonText()
     return T(_("Difficulty: %1"), label)
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle; a hint keeps it out of the records (no clock here).
+function SuguruScreen:solveRecord()
+    if not self.board.won then return nil end
+    return { size = T("%1×%1", self.board.n), level = self.board.difficulty }
+end
+
 -- won is saved with the board.
 function SuguruScreen:isRoundOver()
     return self.board.won

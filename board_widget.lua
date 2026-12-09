@@ -135,8 +135,8 @@ function SuguruBoardWidget:paintTo(bb, x, y)
     end
 
     -- Thin grid lines between cells in same cage
-    local thin  = 1
-    local thick = math.max(3, math.floor(cell * 0.12))
+    local thin  = self:lineWidth(1)
+    local thick = self:lineWidth(math.max(3, math.floor(cell * 0.12)))
 
     -- Draw all grid lines thinly first
     for i = 0, n do
